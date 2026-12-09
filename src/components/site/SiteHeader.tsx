@@ -8,29 +8,28 @@ import { useAuth } from "@/lib/auth";
 import { PushToggle } from "./PushToggle";
 
 const NAV = [
-  { to: "/", label: "Ao vivo" },
-  { to: "/conteudo", label: "Catálogo" },
+  { to: "/", label: "Início" },
+  { to: "/conteudo", label: "Conteúdo" },
   { to: "/programacao", label: "Programação" },
-  { to: "/noticias", label: "Notícias" },
-  { to: "/ajuda", label: "Ajuda" },
+  { to: "/noticias", label: "Alertas" },
 ] as const;
 
 export function SiteHeader() {
   const { user, isStaff } = useAuth();
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4">
+    <header className="sticky top-0 z-40 border-b border-border/60 bg-sidebar/60 backdrop-blur-xl">
+      <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4">
         <Logo />
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav className="mx-auto hidden items-center gap-1 md:flex" aria-label="Principal">
           {NAV.map((n) => (
             <Link key={n.to} to={n.to} activeOptions={{ exact: n.to === "/" }}
-              className="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground data-[status=active]:text-foreground data-[status=active]:bg-secondary">
+              className="rounded-xl px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground data-[status=active]:bg-secondary data-[status=active]:text-foreground">
               {n.label}
             </Link>
           ))}
         </nav>
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-2 md:ml-0">
           <PushToggle compact />
           {isStaff && (
             <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex"><Link to="/admin"><Shield /> Painel</Link></Button>
@@ -38,7 +37,7 @@ export function SiteHeader() {
           {user ? (
             <Button asChild variant="secondary" size="sm"><Link to="/minha-conta"><User /> <span className="hidden sm:inline">Minha conta</span></Link></Button>
           ) : (
-            <Button asChild variant="ember" size="sm"><Link to="/entrar">Entrar</Link></Button>
+            <Button asChild variant="ghost" size="sm" className="rounded-xl"><Link to="/entrar">Entrar</Link></Button>
           )}
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild><Button variant="ghost" size="icon" className="md:hidden" aria-label="Abrir menu"><Menu /></Button></SheetTrigger>
