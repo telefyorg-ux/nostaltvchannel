@@ -58,7 +58,7 @@ function Home() {
           </div>
         ) : (
           <EmptyState title="Nenhum canal no ar ainda">
-            {isStaff ? <Link to="/admin/canais" className="text-primary underline">Cadastre o primeiro canal no painel.</Link> : "Volte em breve: a grade está sendo montada."}
+            {isStaff ? <Link to="/admin" className="text-primary underline">Cadastre o primeiro canal no painel.</Link> : "Volte em breve: a grade está sendo montada."}
           </EmptyState>
         )}
       </section>

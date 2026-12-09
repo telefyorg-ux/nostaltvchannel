@@ -23,7 +23,7 @@ async function fingerprint(t: string) {
 export function parseFeed(xml: string): Item[] {
   const p = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: "@_" });
   const doc = p.parse(xml) as Record<string, any>;
-  const rssItems = asArr(doc?.rss?.channel?.item);
+  const rssItems = asArr(doc?.["rss"]?.channel?.item);
   if (rssItems.length) {
     return rssItems.map((it: any) => ({
       title: strip(text(it.title)),
@@ -33,7 +33,7 @@ export function parseFeed(xml: string): Item[] {
       publishedAt: it.pubDate ? new Date(it.pubDate).toISOString() : null,
     }));
   }
-  const entries = asArr(doc?.feed?.entry);
+  const entries = asArr(doc?.["feed"]?.entry);
   return entries.map((e: any) => {
     const links = asArr(e.link);
     const link = links.find((l: any) => !l["@_rel"] || l["@_rel"] === "alternate") ?? links[0];

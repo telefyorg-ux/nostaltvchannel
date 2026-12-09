@@ -4,7 +4,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 
 type Admin = SupabaseClient<Database>;
-export type PushInput = { title: string; body: string; url?: string | null; articleId?: string | null; trigger: "manual" | "auto"; createdBy?: string | null; urgent?: boolean };
+export type PushInput = { title: string; body: string; url?: string | null | undefined; articleId?: string | null | undefined; trigger: "manual" | "auto"; createdBy?: string | null | undefined; urgent?: boolean | undefined };
 
 export async function sendPushToAll(admin: Admin, input: PushInput) {
   const jwk = process.env["VAPID_PRIVATE_JWK"];

@@ -3,7 +3,7 @@ import { AlertTriangle, Maximize, Volume2, VolumeX, Play, Pause } from "lucide-r
 
 export type Source = { type: "hls" | "iframe"; url: string };
 
-export function VideoPlayer({ source, title, poster }: { source: Source; title: string; poster?: string | null }) {
+export function VideoPlayer({ source, title, poster }: { source: Source; title: string; poster?: string | null | undefined }) {
   if (!/^https:\/\//i.test(source.url)) return <PlayerError msg="Endereço de transmissão inválido (precisa ser HTTPS)." />;
   if (source.type === "iframe") {
     return (
@@ -16,7 +16,7 @@ export function VideoPlayer({ source, title, poster }: { source: Source; title: 
   return <HlsPlayer url={source.url} title={title} poster={poster} />;
 }
 
-function HlsPlayer({ url, title, poster }: { url: string; title: string; poster?: string | null }) {
+function HlsPlayer({ url, title, poster }: { url: string; title: string; poster?: string | null | undefined }) {
   const ref = useRef<HTMLVideoElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
   const [error, setError] = useState<string | null>(null);
