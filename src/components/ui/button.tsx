@@ -16,7 +16,7 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        ember: "bg-ember text-primary-foreground font-semibold shadow-glow hover:brightness-110",
+        ember: "bg-ember text-primary-foreground font-semibold rounded-xl shadow-glow hover:brightness-110",
         live: "bg-live text-destructive-foreground font-semibold hover:brightness-110",
       },
       size: {
