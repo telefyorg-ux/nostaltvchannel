@@ -1,338 +1,155 @@
-# Nostaltvchannel
+📺 # NostalTV Channel Site
 
-PROJETO: RECONSTRUÇÃO COMPLETA DO NOSTALTV CHANNEL SITE
+TV Online ao Vivo — Entretenimento, informação e tecnologia em um só lugar.
 
+O NostalTV é uma plataforma independente de televisão online, desenvolvida para reunir transmissões ao vivo, programação, notícias e recursos interativos em uma experiência moderna e responsiva.
 
+🌐 Plataforma original: https://nostaltv-channel-site.base44.app
 
-Quero reconstruir completamente meu projeto NostalTV Channel Site do zero, criando uma plataforma profissional de televisão online.
+---
 
+🚀 Funcionalidades
 
+📡 Televisão online
 
-O projeto deverá ser desenvolvido para funcionar de forma independente do Base44, com código-fonte próprio, organizado e preparado para integração com GitHub e publicação na Vercel.
+- Catálogo de canais organizado por categorias.
+- Reprodução de transmissões HLS (".m3u8").
+- Suporte a players externos por iframe HTTPS.
+- Player adaptado para dispositivos móveis.
+- Página individual para cada canal.
+- Programação e informações sobre o que está no ar.
+- Suporte planejado para dois streams simultâneos em tela dividida.
 
+📰 Central de notícias
 
+- Integração com fontes RSS e APIs.
+- Coleta automatizada de notícias.
+- Inteligência artificial para resumir e categorizar conteúdos.
+- Identificação e link para a fonte original.
+- Controle de publicação automática ou aprovação administrativa.
+- Proteção contra notícias duplicadas.
 
-1. IDENTIDADE E DESIGN
+🔔 Notificações inteligentes
 
-
-
-- Nome: NostalTV Channel Site.
-
-- Título: TV Online ao Vivo.
-
-- Interface moderna, profissional e responsiva.
-
-- Tema escuro, com identidade visual própria.
-
-- Navegação intuitiva em celulares, tablets e computadores.
-
-- PWA instalável.
-
-- Excelente desempenho e carregamento rápido.
-
-- Não utilizar marcas ou textos antigos de Prime Stream.
-
-
-
-2. PLATAFORMA PÚBLICA
-
-
-
-Reconstruir as páginas:
-
-
-
-- /plataforma
-
-- /conteudo
-
-- /ajuda
-
-- /suporte
-
-- /termos
-
-- /privacidade
-
-
-
-Criar uma página inicial com catálogo de canais, programação e players de vídeo.
-
-
-
-3. SISTEMA DE CANAIS E TRANSMISSÃO
-
-
-
-- Cadastro e gerenciamento de canais.
-
-- Player compatível com HLS (.m3u8).
-
-- Suporte a transmissões por iframe HTTPS.
-
-- Possibilidade de adicionar dois links de transmissão simultâneos na mesma área, com tela dividida.
-
-- Controles de reprodução.
-
-- Organização por categorias.
-
-- Programação dos canais (EPG).
-
-- Histórico e informações dos conteúdos.
-
-- Bloqueio de conflitos na grade de programação.
-
-
-
-4. SISTEMA DE NOTÍCIAS COM INTELIGÊNCIA ARTIFICIAL
-
-
-
-Criar um sistema próprio de notícias dentro da plataforma.
-
-
-
-- Integração com APIs de notícias e feeds RSS autorizados.
-
-- Painel para cadastrar, ativar e desativar fontes.
-
-- Busca e atualização automática de notícias.
-
-- Inteligência artificial para resumir, categorizar e criar títulos.
-
-- Notícias organizadas por categorias.
-
-- Página pública de notícias.
-
-- Evitar notícias duplicadas.
-
-- Identificar a fonte original e disponibilizar o link da matéria.
-
-- Permitir publicação automática ou revisão administrativa.
-
-
-
-5. NOTIFICAÇÕES PUSH
-
-
-
-Criar um sistema completo de notificações push semelhante ao funcionamento dos alertas da Defesa Civil.
-
-
-
-O administrador poderá:
-
-
-
-- Enviar mensagens para todos os usuários que autorizaram notificações.
-
-- Enviar notificações personalizadas.
-
-- Selecionar notícias específicas para divulgação.
-
-- Escolher modelos de mensagens previamente definidos.
-
-- Ativar envio automático quando uma nova notícia for publicada.
-
-- Ativar ou desativar o envio automático.
-
-- Visualizar histórico de notificações enviadas.
-
-- Configurar título, mensagem e destino da notificação.
-
-
-
-Os visitantes deverão poder autorizar ou recusar notificações.
-
-
-
-Implementar Web Push com Service Worker, VAPID e armazenamento seguro das inscrições.
-
-
-
-6. AUTENTICAÇÃO
-
-
-
-Criar:
-
-
-
-- /entrar
-
-- /criar-conta
-
-- /esqueci-a-senha
-
-- /redefinir-senha
-
-- /minha-conta
-
-
-
-Utilizar Supabase Auth.
-
-
-
-7. PAINEL ADMINISTRATIVO
-
-
-
-Criar um painel completo em /admin com:
-
-
-
-- /admin/canais
-
-- /admin/programacao
-
-- /admin/conteudo
-
-- /admin/suporte
-
-- /admin/usuarios
-
-- /admin/configuracoes
-
-
-
-Adicionar também seções administrativas para:
-
-
-
-- Gerenciamento de notícias.
-
-- Inteligência artificial.
-
-- Fontes e APIs de notícias.
-
-- Notificações push.
-
+- Notificações Web Push.
+- Inscrição voluntária dos visitantes.
+- Envio de comunicados personalizados.
+- Divulgação de notícias.
 - Modelos de mensagens.
-
-- Histórico de envios.
-
-- Configurações de automação.
-
-
-
-Todas as alterações devem ser salvas no banco de dados sem precisar republicar o site.
-
-
-
-8. BANCO DE DADOS E SEGURANÇA
-
-
-
-Utilizar Supabase:
-
-
-
-- PostgreSQL.
-
-- Autenticação.
-
-- Row Level Security (RLS).
-
-- Controle de permissões administrativas.
-
-- Armazenamento de configurações.
-
-- Inscrições de notificações.
-
-- Histórico de notícias e transmissões.
-
-
-
-Todas as chaves privadas e tokens de APIs devem permanecer no servidor, nunca expostos no navegador.
-
-
-
-9. TECNOLOGIAS
-
-
-
-- React.
-
-- TypeScript.
-
-- Vite.
-
-- Tailwind CSS.
-
-- Supabase.
-
-- Vercel.
-
-- GitHub.
-
-
-
-Utilizar funções server-side para integrações que exijam segredos, automações e envio de notificações.
-
-
-
-10. REGRAS IMPORTANTES
-
-
-
-1. Não criar apenas um protótipo visual.
-
-2. Todos os botões e funcionalidades precisam funcionar.
-
-3. Não utilizar dados fictícios como se fossem reais.
-
-4. Não deixar funcionalidades importantes apenas como demonstração.
-
-5. Criar estrutura organizada e código reutilizável.
-
-6. Preparar o projeto para GitHub e Vercel.
-
-7. Criar documentação de instalação e configuração.
-
-8. Não colocar credenciais diretamente no código.
-
-9. Não remover funcionalidades existentes sem antes mapeá-las.
-
-10. Preservar a versão antiga enquanto a nova estiver em desenvolvimento.
-
-
-
-11. ETAPA INICIAL
-
-
-
-Antes de começar a implementação, faça um levantamento da estrutura e das funcionalidades do NostalTV original.
-
-
-
-Apresente a arquitetura proposta, as páginas, os componentes, o banco de dados e as integrações necessárias.
-
-
-
-Depois, desenvolva o projeto em etapas, testando cada funcionalidade.
-
-
-
-OBJETIVO FINAL: entregar um NostalTV independente do Base44, funcional, seguro, escalável e pronto para publicação na Vercel.
-
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/9d271c96-bfb7-4843-b144-fd1f4656b3a2).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+- Histórico de campanhas.
+- Automação de notificações após publicação de notícias.
+
+👤 Contas e usuários
+
+- Cadastro e autenticação.
+- Recuperação de senha.
+- Área pessoal.
+- Controle de permissões.
+- Acesso administrativo protegido.
+
+🛠️ Painel administrativo
+
+- Gerenciamento de canais.
+- Gerenciamento de programação.
+- Gerenciamento de notícias.
+- Configuração das fontes de notícias.
+- Administração de notificações.
+- Gerenciamento de usuários.
+- Configurações gerais da plataforma.
+
+---
+
+🧰 Tecnologias
+
+Tecnologia| Finalidade
+React| Interface
+TypeScript| Tipagem e organização
+Vite| Desenvolvimento e build
+Tailwind CSS| Estilização
+TanStack Router| Navegação
+Supabase| Banco de dados e autenticação
+HLS.js| Reprodução de transmissões
+Vercel| Hospedagem e publicação
+GitHub| Versionamento do código
+
+---
+
+📂 Estrutura do projeto
+
+nostaltvchannel/
+├── public/
+├── src/
+│   ├── components/
+│   │   ├── player/
+│   │   ├── site/
+│   │   └── ui/
+│   ├── integrations/
+│   ├── lib/
+│   ├── routes/
+│   ├── server/
+│   └── styles.css
+├── package.json
+├── vite.config.ts
+├── tsconfig.json
+└── README.md
+
+---
+
+🔐 Segurança
+
+- Segredos e credenciais devem permanecer no servidor.
+- Políticas RLS devem proteger os dados do Supabase.
+- Operações administrativas exigem autenticação e autorização.
+- Inscrições de notificações devem ser armazenadas com segurança.
+- Nenhuma chave privada deve ser publicada no repositório.
+
+Importante: nunca envie arquivos ".env" com credenciais privadas ao GitHub.
+
+---
+
+⚙️ Desenvolvimento
+
+Requisitos:
+
+- Node.js
+- npm
+- Conta Supabase configurada
+
+Instalação:
+
+git clone https://github.com/telefyorg-ux/nostaltvchannel.git
+cd nostaltvchannel
+npm install
 npm run dev
-```
+
+Build de produção:
+
+npm run build
+
+---
+
+🗺️ Roadmap
+
+- [x] Estrutura inicial da plataforma.
+- [x] Catálogo e player de canais.
+- [x] Base de integração com notícias e IA.
+- [x] Base de integração com notificações push.
+- [ ] Reconstrução completa do painel administrativo.
+- [ ] Implementação da tela dividida com dois streams.
+- [ ] Revisão e conclusão das integrações.
+- [ ] Auditoria de segurança.
+- [ ] Testes completos de produção.
+- [ ] Publicação independente na Vercel.
+- [ ] Migração completa para infraestrutura própria.
+
+---
+
+🎯 Objetivo
+
+Construir uma plataforma de televisão online independente, confiável, expansível e acessível em celulares, tablets, computadores e televisores.
+
+O NostalTV não deve ser apenas uma demonstração visual: suas funcionalidades precisam ser implementadas, testadas e documentadas.
+
+---
+
+NostalTV Channel Site — Sua televisão, do seu jeito.
