@@ -10,12 +10,84 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AjudaRouteImport } from './routes/ajuda'
+import { Route as ConteudoRouteImport } from './routes/conteudo'
+import { Route as NoticiasRouteImport } from './routes/noticias'
+import { Route as PlataformaRouteImport } from './routes/plataforma'
+import { Route as PrivacidadeRouteImport } from './routes/privacidade'
+import { Route as ProgramacaoRouteImport } from './routes/programacao'
+import { Route as SuporteRouteImport } from './routes/suporte'
+import { Route as TermosRouteImport } from './routes/termos'
+import { Route as AssistirSlugRouteImport } from './routes/assistir.$slug'
+import { Route as CanalSlugRouteImport } from './routes/canal.$slug'
+import { Route as NoticiasIndexRouteImport } from './routes/noticias.index'
+import { Route as NoticiasSlugRouteImport } from './routes/noticias.$slug'
 import { Route as ApiPublicJobsFetchNewsRouteImport } from './routes/api/public/jobs/fetch-news'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AjudaRoute = AjudaRouteImport.update({
+  id: '/ajuda',
+  path: '/ajuda',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConteudoRoute = ConteudoRouteImport.update({
+  id: '/conteudo',
+  path: '/conteudo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NoticiasRoute = NoticiasRouteImport.update({
+  id: '/noticias',
+  path: '/noticias',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlataformaRoute = PlataformaRouteImport.update({
+  id: '/plataforma',
+  path: '/plataforma',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacidadeRoute = PrivacidadeRouteImport.update({
+  id: '/privacidade',
+  path: '/privacidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProgramacaoRoute = ProgramacaoRouteImport.update({
+  id: '/programacao',
+  path: '/programacao',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SuporteRoute = SuporteRouteImport.update({
+  id: '/suporte',
+  path: '/suporte',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermosRoute = TermosRouteImport.update({
+  id: '/termos',
+  path: '/termos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AssistirSlugRoute = AssistirSlugRouteImport.update({
+  id: '/assistir/$slug',
+  path: '/assistir/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CanalSlugRoute = CanalSlugRouteImport.update({
+  id: '/canal/$slug',
+  path: '/canal/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NoticiasIndexRoute = NoticiasIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => NoticiasRoute,
+} as any)
+const NoticiasSlugRoute = NoticiasSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => NoticiasRoute,
 } as any)
 const ApiPublicJobsFetchNewsRoute = ApiPublicJobsFetchNewsRouteImport.update({
   id: '/api/public/jobs/fetch-news',
@@ -25,27 +97,114 @@ const ApiPublicJobsFetchNewsRoute = ApiPublicJobsFetchNewsRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ajuda': typeof AjudaRoute
+  '/conteudo': typeof ConteudoRoute
+  '/noticias': typeof NoticiasRouteWithChildren
+  '/plataforma': typeof PlataformaRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/programacao': typeof ProgramacaoRoute
+  '/suporte': typeof SuporteRoute
+  '/termos': typeof TermosRoute
+  '/assistir/$slug': typeof AssistirSlugRoute
+  '/canal/$slug': typeof CanalSlugRoute
+  '/noticias/$slug': typeof NoticiasSlugRoute
+  '/noticias/': typeof NoticiasIndexRoute
   '/api/public/jobs/fetch-news': typeof ApiPublicJobsFetchNewsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ajuda': typeof AjudaRoute
+  '/conteudo': typeof ConteudoRoute
+  '/plataforma': typeof PlataformaRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/programacao': typeof ProgramacaoRoute
+  '/suporte': typeof SuporteRoute
+  '/termos': typeof TermosRoute
+  '/assistir/$slug': typeof AssistirSlugRoute
+  '/canal/$slug': typeof CanalSlugRoute
+  '/noticias/$slug': typeof NoticiasSlugRoute
+  '/noticias': typeof NoticiasIndexRoute
   '/api/public/jobs/fetch-news': typeof ApiPublicJobsFetchNewsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ajuda': typeof AjudaRoute
+  '/conteudo': typeof ConteudoRoute
+  '/noticias': typeof NoticiasRouteWithChildren
+  '/plataforma': typeof PlataformaRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/programacao': typeof ProgramacaoRoute
+  '/suporte': typeof SuporteRoute
+  '/termos': typeof TermosRoute
+  '/assistir/$slug': typeof AssistirSlugRoute
+  '/canal/$slug': typeof CanalSlugRoute
+  '/noticias/$slug': typeof NoticiasSlugRoute
+  '/noticias/': typeof NoticiasIndexRoute
   '/api/public/jobs/fetch-news': typeof ApiPublicJobsFetchNewsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/public/jobs/fetch-news'
+  fullPaths:
+    | '/'
+    | '/ajuda'
+    | '/conteudo'
+    | '/noticias'
+    | '/plataforma'
+    | '/privacidade'
+    | '/programacao'
+    | '/suporte'
+    | '/termos'
+    | '/assistir/$slug'
+    | '/canal/$slug'
+    | '/noticias/$slug'
+    | '/noticias/'
+    | '/api/public/jobs/fetch-news'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/public/jobs/fetch-news'
-  id: '__root__' | '/' | '/api/public/jobs/fetch-news'
+  to:
+    | '/'
+    | '/ajuda'
+    | '/conteudo'
+    | '/plataforma'
+    | '/privacidade'
+    | '/programacao'
+    | '/suporte'
+    | '/termos'
+    | '/assistir/$slug'
+    | '/canal/$slug'
+    | '/noticias/$slug'
+    | '/noticias'
+    | '/api/public/jobs/fetch-news'
+  id:
+    | '__root__'
+    | '/'
+    | '/ajuda'
+    | '/conteudo'
+    | '/noticias'
+    | '/plataforma'
+    | '/privacidade'
+    | '/programacao'
+    | '/suporte'
+    | '/termos'
+    | '/assistir/$slug'
+    | '/canal/$slug'
+    | '/noticias/$slug'
+    | '/noticias/'
+    | '/api/public/jobs/fetch-news'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AjudaRoute: typeof AjudaRoute
+  ConteudoRoute: typeof ConteudoRoute
+  NoticiasRoute: typeof NoticiasRouteWithChildren
+  PlataformaRoute: typeof PlataformaRoute
+  PrivacidadeRoute: typeof PrivacidadeRoute
+  ProgramacaoRoute: typeof ProgramacaoRoute
+  SuporteRoute: typeof SuporteRoute
+  TermosRoute: typeof TermosRoute
+  AssistirSlugRoute: typeof AssistirSlugRoute
+  CanalSlugRoute: typeof CanalSlugRoute
   ApiPublicJobsFetchNewsRoute: typeof ApiPublicJobsFetchNewsRoute
 }
 
@@ -58,6 +217,90 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ajuda': {
+      id: '/ajuda'
+      path: '/ajuda'
+      fullPath: '/ajuda'
+      preLoaderRoute: typeof AjudaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conteudo': {
+      id: '/conteudo'
+      path: '/conteudo'
+      fullPath: '/conteudo'
+      preLoaderRoute: typeof ConteudoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/noticias': {
+      id: '/noticias'
+      path: '/noticias'
+      fullPath: '/noticias'
+      preLoaderRoute: typeof NoticiasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/plataforma': {
+      id: '/plataforma'
+      path: '/plataforma'
+      fullPath: '/plataforma'
+      preLoaderRoute: typeof PlataformaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacidade': {
+      id: '/privacidade'
+      path: '/privacidade'
+      fullPath: '/privacidade'
+      preLoaderRoute: typeof PrivacidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/programacao': {
+      id: '/programacao'
+      path: '/programacao'
+      fullPath: '/programacao'
+      preLoaderRoute: typeof ProgramacaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/suporte': {
+      id: '/suporte'
+      path: '/suporte'
+      fullPath: '/suporte'
+      preLoaderRoute: typeof SuporteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/termos': {
+      id: '/termos'
+      path: '/termos'
+      fullPath: '/termos'
+      preLoaderRoute: typeof TermosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/assistir/$slug': {
+      id: '/assistir/$slug'
+      path: '/assistir/$slug'
+      fullPath: '/assistir/$slug'
+      preLoaderRoute: typeof AssistirSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/canal/$slug': {
+      id: '/canal/$slug'
+      path: '/canal/$slug'
+      fullPath: '/canal/$slug'
+      preLoaderRoute: typeof CanalSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/noticias/': {
+      id: '/noticias/'
+      path: '/'
+      fullPath: '/noticias/'
+      preLoaderRoute: typeof NoticiasIndexRouteImport
+      parentRoute: typeof NoticiasRoute
+    }
+    '/noticias/$slug': {
+      id: '/noticias/$slug'
+      path: '/$slug'
+      fullPath: '/noticias/$slug'
+      preLoaderRoute: typeof NoticiasSlugRouteImport
+      parentRoute: typeof NoticiasRoute
+    }
     '/api/public/jobs/fetch-news': {
       id: '/api/public/jobs/fetch-news'
       path: '/api/public/jobs/fetch-news'
@@ -68,8 +311,32 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface NoticiasRouteChildren {
+  NoticiasSlugRoute: typeof NoticiasSlugRoute
+  NoticiasIndexRoute: typeof NoticiasIndexRoute
+}
+
+const NoticiasRouteChildren: NoticiasRouteChildren = {
+  NoticiasSlugRoute: NoticiasSlugRoute,
+  NoticiasIndexRoute: NoticiasIndexRoute,
+}
+
+const NoticiasRouteWithChildren = NoticiasRoute._addFileChildren(
+  NoticiasRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AjudaRoute: AjudaRoute,
+  ConteudoRoute: ConteudoRoute,
+  NoticiasRoute: NoticiasRouteWithChildren,
+  PlataformaRoute: PlataformaRoute,
+  PrivacidadeRoute: PrivacidadeRoute,
+  ProgramacaoRoute: ProgramacaoRoute,
+  SuporteRoute: SuporteRoute,
+  TermosRoute: TermosRoute,
+  AssistirSlugRoute: AssistirSlugRoute,
+  CanalSlugRoute: CanalSlugRoute,
   ApiPublicJobsFetchNewsRoute: ApiPublicJobsFetchNewsRoute,
 }
 export const routeTree = rootRouteImport
