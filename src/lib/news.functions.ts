@@ -9,7 +9,7 @@ export const fetchNewsNow = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     await assertStaff(context.supabase, context.userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { runNewsFetch } = await import("./news.server");
+    const { runNewsFetch } = await import("@/server/news.server");
     return runNewsFetch(supabaseAdmin, data.sourceId ? { sourceId: data.sourceId } : {});
   });
 
@@ -19,7 +19,7 @@ export const rewriteArticle = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     await assertStaff(context.supabase, context.userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { rewriteArticleWithAI } = await import("./news.server");
+    const { rewriteArticleWithAI } = await import("@/server/news.server");
     return rewriteArticleWithAI(supabaseAdmin, data.id);
   });
 
@@ -37,7 +37,7 @@ export const setArticleStatus = createServerFn({ method: "POST" })
       const { data: s } = await context.supabase.from("site_settings").select("auto_push_on_publish").eq("id", 1).single();
       if (s?.auto_push_on_publish) {
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-        const { sendPushToAll } = await import("./push.server");
+        const { sendPushToAll } = await import("@/server/push.server");
         await sendPushToAll(supabaseAdmin, { title: "NostalTV Notícias", body: art.title, url: `/noticias/${art.slug}`, articleId: art.id, trigger: "auto", createdBy: context.userId });
         pushed = true;
       }

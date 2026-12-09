@@ -3,7 +3,7 @@ import { Bell, BellOff, BellRing } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { createSubscription, getExistingSubscription, pushSupported } from "@/lib/push-client";
-import { subscribePush, unsubscribePush } from "@/server/push.functions";
+import { subscribePush, unsubscribePush } from "@/lib/push.functions";
 
 export function PushToggle({ compact = false }: { compact?: boolean }) {
   const [state, setState] = useState<"unknown" | "unsupported" | "on" | "off" | "denied">("unknown");

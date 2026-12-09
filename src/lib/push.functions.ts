@@ -41,6 +41,6 @@ export const sendPushNow = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     await assertStaff(context.supabase, context.userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { sendPushToAll } = await import("./push.server");
+    const { sendPushToAll } = await import("@/server/push.server");
     return sendPushToAll(supabaseAdmin, { ...data, trigger: "manual", createdBy: context.userId });
   });
